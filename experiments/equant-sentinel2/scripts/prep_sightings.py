@@ -76,6 +76,20 @@ for path in a.paths:
     dev = {key_name(k, prim): math.hypot(meas[k][0] - S[k][0], meas[k][1] - S[k][1]) for k in meas if k in S}
     jd_mid = float(np.median([v[2] for v in S.values()]))
     Af, sun, los, rng = P.frame(jd_mid)
+    # зона перекрытия соседних детекторов: землю там видят оба, но в продукт L2A каждый пиксель кладётся от ОДНОГО.
+    # Снимок детектора в зоне, которую видит только он, в продукте есть всегда; в зоне перекрытия — только если продукт
+    # взял этот детектор, а это видно лишь по данным: объект у геометрической опоры ≥ 4σ (30245, green детектора 6 в
+    # перекрытии 5/6: 1,9σ — в продукте пиксели детектора 5; nir там же: 20σ). Маски детекторов (MSK_DETFOO) в
+    # источнике снимков нет. Отбрасывание может только потерять сведения, ложного вращения не создаёт
+    def dets_seeing(b, x0, y0):
+        out = set()
+        for dd in P.DG.get(b, []):
+            Xg, Yg = np.array([x0]), np.array([y0])
+            if dd.get("epsg") and dd["epsg"] != P.epsg:
+                Xg, Yg = M._to_epsg(Xg, Yg, P.epsg, dd["epsg"])
+            if np.isfinite(M.gval(dd, np.asarray(Xg), np.asarray(Yg))).all():
+                out.add(int(dd["det"]))
+        return out
     bands = {}; drop = {k: "нет окна (снимок не прочитан или фон не построен)" for k in S if k not in W}
     for k, d in W.items():
         if k not in S or k not in J:
@@ -84,6 +98,13 @@ for path in a.paths:
         fit = np.hypot(d["X"] - p0[0], d["Y"] - p0[1]) <= 160.0
         if fit.sum() < 0.8 * math.pi * (160.0 / d["res"]) ** 2 or not np.isfinite(d["s"]) or np.isfinite(d["r"][fit]).mean() < 0.8:
             drop[k] = f"окно неполное (пикселей {int(fit.sum())}, конечных {np.isfinite(d['r'][fit]).mean():.0%})"; continue
+        ds = dets_seeing(k[0], *p0)
+        if len(ds - {k[1]}) > 0:
+            zl = np.abs(gaussian_filter(np.nan_to_num(d["r"] / d["s"]), 1.0) * math.sqrt(4 * math.pi))
+            loc = float(np.max(zl[np.hypot(d["X"] - p0[0], d["Y"] - p0[1]) <= max(30.0, 1.5 * d["res"])]))
+            if loc < 4.0:
+                drop[k] = f"зона перекрытия детекторов {sorted(ds)}: объекта у опоры нет ({loc:.1f}σ) — в продукте пиксели соседнего детектора"
+                continue
         ii = np.where(fit.any(1))[0]; jj = np.where(fit.any(0))[0]
         sl = (slice(ii[0], ii[-1] + 1), slice(jj[0], jj[-1] + 1))
         bands[key_name(k, prim)] = dict(X=d["X"][sl], Y=d["Y"][sl], r=d["r"][sl], s=d["s"], g=d["g"][sl], res=d["res"], p0=p0,
