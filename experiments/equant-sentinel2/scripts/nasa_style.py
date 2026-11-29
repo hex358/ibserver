@@ -124,7 +124,7 @@ def main():
     # снимок Земли: окно UTM по следу кадра, ~кадр/1.3 по разрешению
     X, Y = G.ecef_to_utm(P.reshape(-1, 3), epsg); X, Y = np.ravel(X), np.ravel(Y)
     span = max(X.max() - X.min(), Y.max() - Y.min())
-    res = float(max(20.0, round(span / (a.W * 1.3) / 10) * 10))
+    res = float(max(10.0, round(span / (a.W * 3.0) / 10) * 10))       # земля в ~3 раза мельче пикселя кадра: потом усреднение, а не растяжение
     mg = 0.08 * span
     bb = (math.floor((X.min() - mg) / res) * res, math.floor((Y.min() - mg) / res) * res, math.ceil((X.max() + mg) / res) * res, math.ceil((Y.max() + mg) / res) * res)
     lon0, lat0 = G.utm_to_lonlat(np.array([bb[0], bb[2]]), np.array([bb[1], bb[3]]), epsg)
@@ -319,7 +319,7 @@ def camera_photo(lin, Lground=None, seed=1, P=None):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cy, cx = (H - 1) / 2, (W - 1) / 2
     for c, s_ in ((0, 1.0008), (2, 0.9992)):
         x[..., c] = map_coordinates(x[..., c], [cy + (yy - cy) / s_, cx + (xx - cx) / s_], order=1, mode="nearest")
-    x = np.stack([gaussian_filter(x[..., c], 0.7) for c in range(3)], -1)
+    x = np.stack([gaussian_filter(x[..., c], 0.45) for c in range(3)], -1)
     r2 = ((yy - cy) ** 2 + (xx - cx) ** 2) / (cy ** 2 + cx ** 2)
     x *= (1 - 0.12 * r2)[..., None]
     x = np.clip(x, 0, None); x = x + rng.standard_normal(x.shape).astype(np.float32) * np.sqrt(x / 6000.0 + 0.0015 ** 2)

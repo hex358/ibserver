@@ -44,8 +44,10 @@ def _phys_maps(rgb):
     neutral = 1 - np.clip((sat - 0.12) / 0.15, 0, 1)
     white = neutral * np.clip((lum - 0.30) / 0.15, 0, 1)
     alu = neutral * (1 - white) * np.clip((lum - 0.06) / 0.08, 0, 1)
-    met = gold * 1.0 + alu * 0.6
-    rough = gold * 0.30 + white * 0.85 + alu * 0.45 + np.clip(1 - gold - white - alu, 0, 1) * 0.70
+    # серое нейтральное — на МКС это почти всегда краска, ткань или анодированная поверхность, не голый металл: матовый
+    # диэлектрик с лёгким металлическим отливом (как голый алюминий шерох. 0,45 оно давало пластиковый сатиновый блик)
+    met = gold * 1.0 + alu * 0.15
+    rough = gold * 0.32 + white * 0.88 + alu * 0.65 + np.clip(1 - gold - white - alu, 0, 1) * 0.75
     return np.clip(met, 0, 1), np.clip(rough, 0.05, 1)
 
 
