@@ -1,0 +1,266 @@
+{
+ "summary": {
+  "NASA фон: Земля сверху (медиана по фото)": {
+   "L_med": 61.8,
+   "C_med": 8.7,
+   "C_p90": 23.2,
+   "colourful": 28.7,
+   "frac_C20": 0.23,
+   "water_hue": 272.5,
+   "water_C": 19.65,
+   "water_L": 42.65,
+   "cloud_L": 80.6,
+   "cloud_b": -1.55,
+   "frac_cloud": 0.4,
+   "cloud_L90": 89.9,
+   "L_p5": 35.85
+  },
+  "NASA фон: под лимбом (медиана по фото)": {
+   "L_med": null,
+   "C_med": null,
+   "C_p90": null,
+   "colourful": null,
+   "frac_C20": null,
+   "water_hue": null,
+   "water_C": null,
+   "water_L": null,
+   "cloud_L": null,
+   "cloud_b": null,
+   "frac_cloud": null,
+   "cloud_L90": null,
+   "L_p5": null
+  },
+  "NASA станция (медиана по фото)": {
+   "a_med": 1.0,
+   "b_med": 2.0,
+   "C_med": 4.6,
+   "frac_white92": 0.17,
+   "L_p50": 60.9,
+   "L_p99": 99.5,
+   "grad": 58.5
+  },
+  "рендер фон": {
+   "L_med": 52.2,
+   "L_p5_p95": [
+    43.9,
+    74.8
+   ],
+   "C_med": 7.4,
+   "C_p90": 14.5,
+   "colourful": 19.4,
+   "frac_C20": 0.0,
+   "water_hue": 256.0,
+   "water_C": 12.8,
+   "water_L": 46.4,
+   "cloud_L": 76.2,
+   "cloud_b": -2.1,
+   "frac_cloud": 0.08,
+   "cloud_L90": 83.7,
+   "L_p5": 43.9
+  },
+  "рендер станция": {
+   "n": 240419,
+   "a_med": -3.2,
+   "b_med": -1.7,
+   "C_med": 3.9,
+   "frac_white92": 0.016,
+   "L_p50": 57.4,
+   "L_p99": 93.1,
+   "grad": 26.4
+  }
+ },
+ "per_photo": {
+  "commons_ISS_March_2009.jpg": {
+   "kind": "space"
+  },
+  "commons_International_Space_Station_after_undocking_of_STS-132.jpg": {
+   "kind": "space"
+  },
+  "commons_STS-134_International_Space_Station_after_undocking.jpg": {
+   "kind": "space"
+  },
+  "nasa_iss023e051270": {
+   "kind": "space"
+  },
+  "nasa_iss023e051285": {
+   "kind": "earth",
+   "bg": {
+    "L_med": 78.8,
+    "L_p5_p95": [
+     37.9,
+     90.9
+    ],
+    "C_med": 4.3,
+    "C_p90": 20.0,
+    "colourful": 25.8,
+    "frac_C20": 0.1,
+    "water_hue": 272.0,
+    "water_C": 17.3,
+    "water_L": 47.9,
+    "cloud_L": 88.6,
+    "cloud_b": -2.1,
+    "frac_cloud": 0.58,
+    "cloud_L90": 90.6,
+    "L_p5": 37.9
+   }
+  },
+  "nasa_iss023e051291": {
+   "kind": "earth",
+   "bg": {
+    "L_med": 43.7,
+    "L_p5_p95": [
+     37.0,
+     71.9
+    ],
+    "C_med": 24.9,
+    "C_p90": 30.2,
+    "colourful": 45.8,
+    "frac_C20": 0.78,
+    "water_hue": 265.0,
+    "water_C": 25.6,
+    "water_L": 43.2,
+    "cloud_L": 75.8,
+    "cloud_b": -5.7,
+    "frac_cloud": 0.06,
+    "cloud_L90": 89.2,
+    "L_p5": 37.0
+   }
+  },
+  "nasa_iss056e201046": {
+   "kind": "earth",
+   "bg": {
+    "L_med": 52.9,
+    "L_p5_p95": [
+     34.7,
+     82.0
+    ],
+    "C_med": 13.1,
+    "C_p90": 26.4,
+    "colourful": 31.6,
+    "frac_C20": 0.37,
+    "water_hue": 276.0,
+    "water_C": 22.0,
+    "water_L": 40.0,
+    "cloud_L": 77.7,
+    "cloud_b": -1.0,
+    "frac_cloud": 0.28,
+    "cloud_L90": 84.2,
+    "L_p5": 34.7
+   }
+  },
+  "nasa_iss056e201174": {
+   "kind": "space"
+  },
+  "nasa_iss056e201225": {
+   "kind": "space",
+   "station": {
+    "n": 321166,
+    "a_med": 0.0,
+    "b_med": 2.2,
+    "C_med": 5.1,
+    "frac_white92": 0.168,
+    "L_p50": 59.4,
+    "L_p99": 98.8,
+    "grad": 58.5
+   }
+  },
+  "nasa_iss056e201235": {
+   "kind": "space",
+   "station": {
+    "n": 225421,
+    "a_med": 1.0,
+    "b_med": 6.4,
+    "C_med": 7.6,
+    "frac_white92": 0.168,
+    "L_p50": 60.9,
+    "L_p99": 99.5,
+    "grad": 60.3
+   }
+  },
+  "nasa_iss056e201248": {
+   "kind": "space"
+  },
+  "nasa_iss056e201262": {
+   "kind": "space"
+  },
+  "nasa_iss056e201302": {
+   "kind": "space"
+  },
+  "nasa_iss056e201322": {
+   "kind": "space"
+  },
+  "nasa_iss056e201352": {
+   "kind": "space",
+   "station": {
+    "n": 68848,
+    "a_med": 1.1,
+    "b_med": 2.0,
+    "C_med": 4.6,
+    "frac_white92": 0.146,
+    "L_p50": 69.2,
+    "L_p99": 99.6,
+    "grad": 78.6
+   }
+  },
+  "nasa_iss056e201382": {
+   "kind": "earth"
+  },
+  "nasa_iss056e201388": {
+   "kind": "earth"
+  },
+  "nasa_iss056e201395": {
+   "kind": "space",
+   "station": {
+    "n": 765313,
+    "a_med": 0.0,
+    "b_med": -0.0,
+    "C_med": 4.2,
+    "frac_white92": 0.289,
+    "L_p50": 70.9,
+    "L_p99": 99.9,
+    "grad": 55.3
+   }
+  },
+  "nasa_iss066e080034": {
+   "kind": "space"
+  },
+  "nasa_iss066e080097": {
+   "kind": "space"
+  },
+  "nasa_iss066e081130": {
+   "kind": "space",
+   "station": {
+    "n": 399513,
+    "a_med": 1.2,
+    "b_med": -2.1,
+    "C_med": 3.2,
+    "frac_white92": 0.067,
+    "L_p50": 41.9,
+    "L_p99": 98.6,
+    "grad": 52.4
+   }
+  },
+  "nasa_sts112-375-033": {
+   "kind": "earth",
+   "bg": {
+    "L_med": 70.7,
+    "L_p5_p95": [
+     27.6,
+     92.3
+    ],
+    "C_med": 3.8,
+    "C_p90": 17.2,
+    "colourful": 18.9,
+    "frac_C20": 0.07,
+    "water_hue": 273.0,
+    "water_C": 14.8,
+    "water_L": 42.1,
+    "cloud_L": 83.5,
+    "cloud_b": -1.0,
+    "frac_cloud": 0.51,
+    "cloud_L90": 92.3,
+    "L_p5": 27.6
+   }
+  }
+ }
+}

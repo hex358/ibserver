@@ -1,55 +1,57 @@
 {
  "all": {
-  "rate": 198.94076161518367,
+  "rate": 184.37036985128069,
   "axis": [
-   -0.11686544120311737,
-   -0.8070034384727478,
-   0.5788677334785461
+   -0.15291881561279297,
+   -0.7937908172607422,
+   0.5886527299880981
   ],
   "axis_mirror": [
-   0.06799812614917755,
-   0.7816174626350403,
-   0.6200404763221741
+   0.10315875709056854,
+   0.7679409384727478,
+   0.6321589946746826
   ],
-  "direction_resolved": true,
-  "dL": 500.244140625,
-  "thr": 31.992850403247516,
-  "mirror_dL": 13.2763671875,
-  "p_direction": 0.9965986084180407
+  "direction_resolved": false,
+  "dL": 234.6142578125,
+  "thr": 31.98505703652979,
+  "mirror_dL": 1.7451171875,
+  "p_direction": 0.6766203785479734
  },
  "light": {
   "axis": [
-   -0.1636725664138794,
-   -0.7920306324958801,
-   0.5881316661834717
+   0.14832745492458344,
+   0.7563211917877197,
+   0.6371634006500244
   ],
-  "rate": 164.31099218354535,
-  "dL": 59.40625,
-  "resolved": true
+  "rate": 166.1320435596758,
+  "dL": -0.0771484375,
+  "resolved": false
  },
  "cv": {
   "per_cluster": {
-   "swir22#6+nir08#6+rededge3#6+rededge2#6+swir16#6+rededge1#6+red#6": -20.48046875,
-   "green#6": 0.11102294921875,
-   "blue+nir+green+red": -112.45263671875,
-   "rededge1+swir16+rededge2+rededge3+nir08+swir22": -8.876220703125
+   "nir09#6+coastal#6+swir22#6+nir08#6+rededge3#6+rededge2#6+swir16#6": -2.8392333984375,
+   "rededge1#6+red#6": -1.1463623046875,
+   "blue+nir+green+red": 21.83740234375,
+   "rededge1+swir16+rededge2+rededge3+nir08+swir22+coastal": -7.4197998046875,
+   "nir09": 0.0204010009765625
   },
   "rate_per_fold": {
-   "swir22#6+nir08#6+rededge3#6+rededge2#6+swir16#6+rededge1#6+red#6": 170.0520940300212,
-   "green#6": 232.6856663794685,
-   "blue+nir+green+red": 242.97040130713364,
-   "rededge1+swir16+rededge2+rededge3+nir08+swir22": 167.09023713795855
+   "nir09#6+coastal#6+swir22#6+nir08#6+rededge3#6+rededge2#6+swir16#6": 176.19847198108897,
+   "rededge1#6+red#6": 115.96157203026414,
+   "blue+nir+green+red": 259.25111342034285,
+   "rededge1+swir16+rededge2+rededge3+nir08+swir22+coastal": 160.62840006988458,
+   "nir09": 162.9955387305359
   },
-  "total": -141.69830322265625,
-  "threshold": 9.349285313901346,
-  "n_better": 0,
+  "total": 10.452407836914062,
+  "threshold": 11.818747958571343,
+  "n_better": 1,
   "n_informative": 3,
   "confirmed": false,
-  "n_clusters": 4
+  "n_clusters": 5
  },
  "name": "CZ-6A_20261125T012657_ms",
  "spinning": false,
  "verdict": "НЕ вращается: «вращение» подстраивается под полосы и не предсказывает отложенные моменты",
  "identifiable": true,
- "seconds": 2239.8782987594604
+ "seconds": 2423.8218052387238
 }
