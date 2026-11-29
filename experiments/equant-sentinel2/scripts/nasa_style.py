@@ -254,7 +254,7 @@ def main():
         img = np.nan_to_num(img, nan=0.0, posinf=0.0, neginf=0.0)
     print(f"  рендер {a.W}×{a.H}, {a.spp} выборок: {time.time() - t1:.0f} с", flush=True)
     np.save(work / "linear.npy", img)
-    jpg = camera(img, L[valid] if valid.any() else L.reshape(-1, 3))
+    jpg = camera_photo(img)
     fn = out / f"{a.name}_{a.tag}.jpg"
     from PIL import Image
     im = Image.fromarray(jpg)
@@ -296,6 +296,43 @@ def camera(lin, Lground, seed=1):
     bl = np.stack([gaussian_filter(y[..., c], 1.2) for c in range(3)], -1)
     y = np.clip(y + 0.35 * (y - bl), 0, 1)
     g = y.mean(-1, keepdims=True); y = np.clip(g + 1.06 * (y - g), 0, 1)
+    return (y * 255 + 0.5).astype(np.uint8)
+
+
+CAM = dict(white=0.95, mid_gain=1.0, contrast=1.15, sat=1.12, wb_b=1.0, wb_r=1.0)   # подобрано по фото NASA (camera_fit.py)
+
+
+def camera_photo(lin, Lground=None, seed=1, P=None):
+    """Фотоаппарат как у настоящих снимков облёта (зеркалка, дневной баланс): экспозиция по ЯРКОМУ — 99,5-й процентиль
+    (белые модули, облака) у верха шкалы, как при съёмке освещённого объекта (по медиане Земли океан пересвечивался:
+    у нас (114,140,162), у NASA (67,88,128)); тон-кривая с сохранением оттенка (без обесцвечивания ACES); насыщенность и
+    контраст — как у фото NASA. Затем те же оптика, хроматизм, виньетирование, шум, резкость."""
+    P = dict(CAM, **(P or {})); rng = np.random.default_rng(seed)
+    lum = lambda x: x @ np.array([0.2126, 0.7152, 0.0722])
+    x = lin * np.array([P["wb_r"], 1.0, P["wb_b"]], np.float32)
+    k = P["white"] / max(float(np.percentile(lum(x), 99.5)), 1e-6) * P["mid_gain"]
+    x = x * k
+    hi = np.clip(x - 1.0, 0, None)                                       # ореол: только то, что ярче белого
+    glow = sum(w * np.stack([gaussian_filter(hi[..., c], s_) for c in range(3)], -1) for s_, w in ((2.0, 0.10), (8.0, 0.05), (32.0, 0.03)))
+    x = x + glow
+    H, W = x.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); cy, cx = (H - 1) / 2, (W - 1) / 2
+    for c, s_ in ((0, 1.0008), (2, 0.9992)):
+        x[..., c] = map_coordinates(x[..., c], [cy + (yy - cy) / s_, cx + (xx - cx) / s_], order=1, mode="nearest")
+    x = np.stack([gaussian_filter(x[..., c], 0.7) for c in range(3)], -1)
+    r2 = ((yy - cy) ** 2 + (xx - cx) ** 2) / (cy ** 2 + cx ** 2)
+    x *= (1 - 0.12 * r2)[..., None]
+    x = np.clip(x, 0, None); x = x + rng.standard_normal(x.shape).astype(np.float32) * np.sqrt(x / 6000.0 + 0.0015 ** 2)
+    x = np.clip(x, 0, None)
+    # тон: яркость через плечо Рейнхарда (белая точка 1,6) и контраст вокруг серой 0,18 в логарифме; оттенок сохраняется
+    Y = np.maximum(lum(x), 1e-6)
+    Yc = 0.18 * (Y / 0.18) ** P["contrast"]
+    Yt = Yc * (1 + Yc / 1.6 ** 2) / (1 + Yc)
+    y = x * (Yt / Y)[..., None]
+    y = RV.srgb(np.clip(y, 0, 1))
+    bl = np.stack([gaussian_filter(y[..., c], 1.2) for c in range(3)], -1)
+    y = np.clip(y + 0.35 * (y - bl), 0, 1)
+    g = y.mean(-1, keepdims=True); y = np.clip(g + P["sat"] * (y - g), 0, 1)
     return (y * 255 + 0.5).astype(np.uint8)
 
 
