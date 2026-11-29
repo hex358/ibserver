@@ -26,7 +26,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts"))
 ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--spp", type=int, default=96)
-ap.add_argument("--tau", type=float, default=0.0015, help="время накопления строки 10 м, с"); ap.add_argument("--margin", type=float, default=500.0)
+ap.add_argument("--tau", type=float, default=0.0015, help="время накопления строки 10 м, с"); ap.add_argument("--margin", type=float, default=700.0)
 ap.add_argument("--work", default="/tmp/realistic_work"); ap.add_argument("--out", default=str(ROOT / "results/s2_sim"))
 a = ap.parse_args()
 sys.argv = [sys.argv[0], a.name]
@@ -105,18 +105,23 @@ def obj_layer(b, ch, tau):
     return gaussian_filter(lay[..., ch] - ground_fine[..., ch], 4.2 / SUB)
 
 
-def fit_band(b, ch, tau, h=9, smax=32):
-    """Лучший сдвиг (шаг SUB, до ±smax·SUB м) и множитель яркости: (снимок − фон) ≈ a · вклад, по окну пятна."""
+def fit_band(b, ch, tau, h=9, smax=64):
+    """Лучший сдвиг (до ±smax·SUB м: сначала шагом 10 м, потом ±10 м шагом SUB) и множитель яркости:
+    (снимок − фон) ≈ a · вклад, по окну пятна."""
     D = obj_layer(b, ch, tau)
     cx, cy = int((pos[b][0] - bb[0]) / 10), int((bb[3] - pos[b][1]) / 10)
     best = None
-    for dy in range(-smax, smax + 1, 2):
-        for dx in range(-smax, smax + 1, 2):
+    grid = [(dy, dx) for dy in range(-smax, smax + 1, f) for dx in range(-smax, smax + 1, f)]
+    for stage in (0, 1):
+        if stage == 1:
+            _, bx, by = best[0], best[1], best[2]
+            grid = [(by + dy, bx + dx) for dy in range(-f, f + 1) for dx in range(-f, f + 1)]
+        for dy, dx in grid:
             Ds = np.roll(np.roll(D, dy, 0), dx, 1).reshape(H10, f, W10, f).mean((1, 3))
             cyy, cxx = cy + int(round(dy / f)), cx + int(round(dx / f))
             sl = (slice(max(0, cyy - h), cyy + h + 1), slice(max(0, cxx - h), cxx + h + 1))
             y_ = (real[..., ch] - gnd[..., ch])[sl].ravel(); m_ = Ds[sl].ravel()
-            amp = float(m_ @ y_ / max(m_ @ m_, 1e-12)); res_ = float(np.sum((y_ - amp * m_) ** 2) / noise[b] ** 2)
+            amp = max(0.0, float(m_ @ y_ / max(m_ @ m_, 1e-12))); res_ = float(np.sum((y_ - amp * m_) ** 2) / noise[b] ** 2)
             if best is None or res_ < best[0]:
                 best = (res_, dx, dy, amp, sl, Ds)
     return best
